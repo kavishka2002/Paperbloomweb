@@ -48,28 +48,30 @@ function ProductStructuredData() {
 function Hero() {
   return <section className="hero">
     <div className="hero-gridlines" aria-hidden="true" />
-    <div className="container-pb hero-inner">
-      <FadeIn className="hero-copy">
-        <p className="eyebrow hero-kicker"><Sparkles size={16} aria-hidden /> Windows software for bookshops & print centres</p>
-        <h1>Create More.<br />Print Smarter.<br /><span>Grow Faster.</span></h1>
-        <p className="hero-subtitle">Powerful Software. Beautiful Designs. Smarter Business.</p>
-        <p className="hero-description">Discover the all-in-one software solutions designed to simplify your daily work, transform your print shop and unlock new business possibilities.</p>
-        <div className="actions">
-          <Link className="btn-primary" href="#products">Explore Our Software</Link>
-          {products.some((product) => product.trial) && <Link className="btn-outline-light" href="#trial"><Play size={17} aria-hidden /> Try for Free</Link>}
+    <div className="container-pb app-hero">
+      <div className="app-hero-heading">
+        <div>
+          <p className="eyebrow hero-kicker"><Monitor size={16} aria-hidden /> Windows software for bookshops & print centres</p>
+          <h1>Design &amp; print<br className="app-hero-break" /> <span>for your shop.</span></h1>
         </div>
-        {promotion.enabled && plans.some((plan) => plan.id === promotion.planId && planPrice(plan) !== null) && <PromotionWindow window={promotion}><Link className="hero-offer-link" href="#offers">View Special Offers</Link></PromotionWindow>}
-      </FadeIn>
-      <FadeIn className="hero-composition">
-        <figure className="desktop hero-desktop">
-          <div className="device-frame"><div className="device-toolbar"><span /><span /><span /><b>{paper.desktopName} · Sticker Studio</b></div><ProductShot shot={paper.screenshots[0]} sizes="(min-width: 1024px) 46vw, 90vw" eager /></div>
-          <div className="desktop-stand" aria-hidden="true" />
-        </figure>
-        <figure className="laptop hero-laptop">
-          <div className="device-frame"><div className="device-toolbar"><span /><span /><span /><b>{bloom.desktopName} · Print Studio</b></div><ProductShot shot={bloom.screenshots[0]} sizes="(min-width: 1024px) 30vw, 64vw" eager /></div>
-          <div className="laptop-base" aria-hidden="true" />
-        </figure>
-      </FadeIn>
+        <Link className="btn-outline-light" href="/downloads/"><Download size={17} aria-hidden /> Download Centre</Link>
+      </div>
+      <div className="app-download-grid">
+        {products.map((product) => <article key={product.id} className={"app-download-card accent-" + product.accent}>
+          <div className="app-download-preview">
+            <ProductShot shot={product.screenshots[0]} sizes="(min-width: 760px) 48vw, 94vw" eager />
+          </div>
+          <div className="app-download-content">
+            <h2>{product.desktopName}</h2>
+            <p>{product.subtitle}</p>
+            <div className="actions">
+              <DownloadButton product={product} />
+              <Link className="btn-secondary" href={"/products/" + product.id + "/"} aria-label={"View " + product.desktopName + " details"}>App details</Link>
+            </div>
+          </div>
+        </article>)}
+      </div>
+      {promotion.enabled && plans.some((plan) => plan.id === promotion.planId && planPrice(plan) !== null) && <PromotionWindow window={promotion}><Link className="hero-offer-link" href="#offers">View Special Offers</Link></PromotionWindow>}
     </div>
     <div className="container-pb hero-features">{featureChips.map(([Icon, label], index) => <span className={index > 2 ? "green-chip" : ""} key={label}><Icon size={18} aria-hidden />{label}</span>)}</div>
   </section>;
@@ -141,10 +143,6 @@ export default function Home() {
   return <main id="main-content">
     <ProductStructuredData />
     <Hero />
-    <section className="container-pb quick-downloads" aria-label="Direct Windows downloads">
-      {products.map((product) => <DownloadButton key={product.id} product={product} />)}
-      <Link className="btn-secondary" href="/downloads/"><Download size={18} aria-hidden /> Download Centre</Link>
-    </section>
     <SpecialOffer />
     <ProductShowcase />
     <Pricing />
