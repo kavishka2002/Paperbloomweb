@@ -45,14 +45,14 @@ export const products: Product[] = [
     id: "paperbloom", name: "PaperBloom", desktopName: "PaperBloom",
     subtitle: "Design, documents & print studio",
     description: "Create school labels, professional documents and learning materials from one Windows workspace.",
-    version: "1.0.18", verifiedDownload: true, releaseDate: "9 December 2026", fileSize: "976.0 MB", checksum: "d29a8c3db74f7e7e7f534e75cab71e5bf192e9660ca3e0d118a88eb694bb696a",
-    downloadUrl: "https://github.com/kavishka2002/Strcle---Copy/releases/download/v1.0.18/LittlePaper-Setup-1.0.18.exe",
+    version: "1.0.20", verifiedDownload: true, releaseDate: "17 December 2026", fileSize: "296.1 MB", checksum: "8c8a2422fc9a1d9fdc96c271565bcdd439e15c48ac69f76bdeb33fe09b9fdc40",
+    downloadUrl: "https://github.com/kavishka2002/Strcle---Copy/releases/download/v1.0.20/LittlePaper-Setup-1.0.20.exe",
     releaseNotes: [
       "Adds a subject card designer, ready-to-print subject sets, and nine blank and fillable sticker designs.",
       "Adds live previews, Undo, photo placement controls, and PDF exports for single stickers and A4 sheets.",
       "Adds editable English letters and forms and keeps entered details when switching between Sinhala and English.",
     ],
-    releaseNotesUrl: "https://github.com/kavishka2002/Strcle---Copy/releases/tag/v1.0.18", accent: "purple",
+    releaseNotesUrl: "https://github.com/kavishka2002/Strcle---Copy/releases/tag/v1.0.20", accent: "purple",
     screenshots: [
       { src: "/images/paperbloom/stickers-01.webp", caption: "School Name Sticker Studio", category: "Stickers" },
       { src: "/images/paperbloom/stickers-02.webp", caption: "Subject label templates", category: "Stickers" },
