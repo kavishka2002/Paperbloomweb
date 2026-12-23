@@ -46,7 +46,7 @@ export const products: Product[] = [
     subtitle: "Design, documents & print studio",
     description: "Create school labels, professional documents and learning materials from one Windows workspace.",
     version: "1.0.21", verifiedDownload: true, releaseDate: "18 December 2026",
-    downloadUrl: "https://github.com/kavishka2002/Strcle---Copy/releases/download/v1.0.21/LittlePaper-Setup-1.0.21.exe",
+    downloadUrl: "https://github.com/kavishka2002/Strcle---Copy/releases/download/untagged-13d9f2987051c0882b03/LittlePaper-Setup-1.0.22.exe",
     releaseNotes: [], releaseNotesUrl: "https://github.com/kavishka2002/Strcle---Copy/releases/tag/v1.0.21", accent: "purple",
     screenshots: [
       { src: "/images/paperbloom/stickers-01.webp", caption: "School Name Sticker Studio", category: "Stickers" },
